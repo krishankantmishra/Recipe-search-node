@@ -16,7 +16,15 @@ exports.createRecipe = async (req, res) =>{
     await newRecipe.save()
 
     res.status(201).json({
-        message: 'Recipe Created succesfully'
+        message: 'Recipe Created succesfully',
+        Recipe : {
+            id : newRecipe._id,
+            title,
+            ingredients,
+            instructions,
+            category,
+            createdAt
+        }
     })
 }catch(err){
     res.status(400).json({message:"Invalid", error: err.message})
